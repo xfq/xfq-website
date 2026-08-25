@@ -157,10 +157,12 @@ test("homepage renders the approved information architecture", () => {
   assert.match(home, /css\/style\.css/);
   assert.match(home, /Web standards and internationalization/);
   assert.match(home, /Latest Writing/);
+  assert.match(home, /How I Evaluate Coding Agents/);
+  assert.match(home, /Build a Coding Agent/);
   assert.match(home, /The Work That Remains Human/);
-  assert.match(home, /Ask W3C i18n/);
   assert.equal(
-    home.indexOf("The Work That Remains Human") < home.indexOf("Ask W3C i18n"),
+    home.indexOf("How I Evaluate Coding Agents") < home.indexOf("Build a Coding Agent") &&
+      home.indexOf("Build a Coding Agent") < home.indexOf("The Work That Remains Human"),
     true,
     "homepage should list newer English writing before older English writing"
   );
