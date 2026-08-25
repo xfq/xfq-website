@@ -10,7 +10,11 @@ featured: false
 published: true
 ---
 
-Each task in [my evaluation suite](https://github.com/xfq/froe/tree/main/evals) comes from an upstream change or issue. I normally take the full commit immediately before the fix as the starting point, then write a self-contained brief that describes the desired result without exposing the original patch.
+An agent evaluation is a controlled test of how well an AI agent completes a task. For a coding agent, that means giving it a codebase and a goal, then judging the result.
+
+The point is to measure whether the agent can reach a good outcome reliably under repeatable conditions.
+
+In [my evaluation suite](https://github.com/xfq/froe/tree/main/evals), each task comes from an upstream change or issue. I normally take the full commit immediately before the fix as the starting point, then write a self-contained brief that describes the desired result without exposing the original patch.
 
 Each evaluation task records a full commit identifier called the evaluation seed. The seed points to the exact tree the agent should receive.
 

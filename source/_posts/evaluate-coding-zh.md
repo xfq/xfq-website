@@ -10,6 +10,8 @@ featured: false
 published: true
 ---
 
+Agent评测是对AI agent完成任务的情况进行的一种受控的测试。对于coding agent来说，评测就是给它一个代码库和一个目标，然后判断结果。评测的重点是衡量agent是否能够在可重复的条件下可靠地达到一个良好的结果。
+
 [我的评测集](https://github.com/xfq/froe/tree/main/evals)里的每项任务都来自上游的一次改动或 issue。我通常会把修复前的最后一个完整commit作为起点，再写一份内容完备、可以独立理解的任务说明，只描述预期结果，不透露原始补丁。
 
 每项评测任务都会记录一个完整的commit ID，我称之为评测种子。这个种子精确指向应当交给agent的代码树。
