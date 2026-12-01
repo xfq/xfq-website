@@ -63,6 +63,6 @@ Even **11 of the 12 mapped RECs** (including CSS 2, WebRTC 1.0, SVG 1.1, Touch E
 
 ---
 
-*Note: This is an independent community project (not affiliated with W3C). Usage figures reflect Chrome page-load telemetry only, as no comparable large-scale open telemetry dataset exists for other engines yet.*
+*Note: This is currently an independent project (not affiliated with W3C). Usage figures reflect Chrome page-load telemetry only, as no comparable large-scale open telemetry dataset exists for other engines yet.*
 
 **Live Dashboard:** https://xfq.github.io/w3c-standards-adoption/
