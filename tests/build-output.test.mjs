@@ -3,8 +3,24 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { before, test } from "node:test";
+import frontMatter from "hexo-front-matter";
 
 const html = (path) => readFileSync(path, "utf8");
+
+const escapeHtml = (text) => text
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;")
+  .replace(/'/g, "&#39;");
+
+const latestEnglishPostTitles = (limit) => readdirSync("source/_posts")
+  .filter(file => file.endsWith(".md"))
+  .map(file => frontMatter.parse(readFileSync(join("source/_posts", file), "utf8")))
+  .filter(post => post.published !== false && (!post.lang || post.lang === "en"))
+  .sort((a, b) => b.date - a.date)
+  .slice(0, limit)
+  .map(post => post.title);
 
 const postPaths = [
   "public/writing/i18n-notes/index.html",
@@ -157,15 +173,16 @@ test("homepage renders the approved information architecture", () => {
   assert.match(home, /css\/style\.css/);
   assert.match(home, /Web standards and internationalization/);
   assert.match(home, /Latest Writing/);
-  assert.match(home, /How I Evaluate Coding Agents/);
-  assert.match(home, /Build a Coding Agent/);
-  assert.match(home, /The Work That Remains Human/);
-  assert.equal(
-    home.indexOf("How I Evaluate Coding Agents") < home.indexOf("Build a Coding Agent") &&
-      home.indexOf("Build a Coding Agent") < home.indexOf("The Work That Remains Human"),
-    true,
-    "homepage should list newer English writing before older English writing"
+
+  const listingTitles = [...home.matchAll(/<a class="post-list__title"[^>]*>([^<]*)<\/a>/g)]
+    .map(match => match[1]);
+
+  assert.deepEqual(
+    listingTitles,
+    latestEnglishPostTitles(3).map(escapeHtml),
+    "homepage should list the three newest published English posts, newest first"
   );
+
   assert.doesNotMatch(home, /什么项目适合用大模型？/);
   assert.doesNotMatch(home, /Internationalization Notes for the Web Platform/);
   assert.doesNotMatch(home, /Working With Multilingual Technical Knowledge/);
